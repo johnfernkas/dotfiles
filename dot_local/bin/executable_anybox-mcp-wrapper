@@ -1,0 +1,4 @@
+#!/bin/zsh
+# Launches the Anybox MCP server with its API key pulled from the login Keychain.
+export ANYBOX_API_KEY="$(security find-generic-password -a "$USER" -s anybox-api-key -w)"
+exec "$HOME/.local/share/mcp-servers/anyboxMCP/.venv/bin/python3" "$HOME/.local/share/mcp-servers/anyboxMCP/anybox_mcp_server.py" "$@"
