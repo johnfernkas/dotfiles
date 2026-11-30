@@ -43,3 +43,5 @@ Thumbs.db
 # Logs & temp files
 *.log
 tmp/
+
+**/.claude/settings.local.json
