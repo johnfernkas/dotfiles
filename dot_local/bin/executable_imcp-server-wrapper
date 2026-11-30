@@ -1,4 +1,5 @@
 #!/bin/zsh
 # Launches iMCP with its client credential pulled from the login Keychain.
-export IMCP_CLIENT_CREDENTIAL="$(security find-generic-password -a "$USER" -s imcp-client-credential -w)"
+# IMCP_KEYCHAIN_SERVICE picks the item; each client (Claude Code, Claude desktop) has its own.
+export IMCP_CLIENT_CREDENTIAL="$(security find-generic-password -a "$USER" -s "${IMCP_KEYCHAIN_SERVICE:-imcp-client-credential}" -w)"
 exec /Applications/iMCP.app/Contents/MacOS/imcp-server "$@"
