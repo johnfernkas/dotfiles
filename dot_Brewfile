@@ -94,7 +94,6 @@ mas "Xcode", id: 497799835
 vscode "anthropic.claude-code"
 vscode "eamodio.gitlens"
 vscode "esbenp.prettier-vscode"
-vscode "github.copilot-chat"
 vscode "github.github-vscode-theme"
 vscode "keesschollaart.vscode-home-assistant"
 vscode "ms-python.debugpy"
