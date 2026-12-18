@@ -7,8 +7,8 @@ input=$(cat)
 # One parse for the shell-side fields: model id and working folder.
 { read -r model_id; read -r dir; } < <(jq -r '(.model.id // ""), (.workspace.current_dir // .cwd // "")' <<<"$input" 2>/dev/null)
 
-# Auto-compact window for this model from settings.json (falls back to the model's full window).
-compact=$(jq -r --arg m "$model_id" '.modelSettings[$m].autoCompactWindow // empty' "$HOME/.claude/settings.json" 2>/dev/null)
+# Auto-compact window for this model from settings.json, if numeric ("auto" or missing falls back to the full window).
+compact=$(jq -r --arg m "$model_id" '(.modelSettings[$m].autoCompactWindow | numbers) // empty' "$HOME/.claude/settings.json" 2>/dev/null)
 
 # Folder and git branch (short commit when detached); nothing when sitting in $HOME.
 place=""
