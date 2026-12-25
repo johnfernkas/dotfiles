@@ -37,9 +37,6 @@ esac
 # ── Rust (rustup) ────────────────────────────────────────────────────────────
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
-# ── Home Assistant ───────────────────────────────────────────────────────────
-export HA_TOKEN=$(security find-generic-password -s "homeassistant-mcp" -a "claude-code" -w 2>/dev/null)
-
 # ── Shell enhancements (installed via Homebrew) ───────────────────────────────
 [[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && \
   source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
