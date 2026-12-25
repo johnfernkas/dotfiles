@@ -10,21 +10,21 @@ Run this single command on a fresh machine. It installs chezmoi, pulls this repo
 sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply johnfernkas
 ```
 
-You'll be prompted for a few values (name, email, computer name, machine profile, Ruby version). After that, the bootstrap scripts will run automatically in order:
+Before `init --apply`, copy the age identity to `~/.config/chezmoi/key.txt` (it is not in the repo). Without it, the encrypted files (`~/.ssh/config`, the triage skill) can't be decrypted and the apply stops.
 
-1. **Prerequisites** — installs Homebrew and oh-my-zsh
-2. **Packages** — runs `brew bundle` to install all apps and tools
-3. **macOS defaults** — sets Dock, Finder, screenshot, and keyboard preferences
+You'll be prompted for a few values (name, email, computer name, machine profile, Ruby version). Then the scripts run:
+
+1. **Prerequisites** (`run_once_before_01`) — Homebrew and oh-my-zsh, before any dotfile is written
+2. **Packages** (`run_onchange_brew-packages`) — `brew bundle`; re-runs whenever the Brewfile changes
+3. **Xcode** (`run_once_after_02`) — first-launch setup once Xcode is installed
+4. **Dock** and **macOS defaults** — Dock layout, Finder, screenshot and keyboard preferences
+5. **qmd** (`run_onchange_after_04`) — the qmd launcher under bun
 
 > **Before running:** Sign into the Mac App Store. Xcode (~12 GB) is installed via `mas` and requires an active App Store session.
 
-**If Xcode was skipped** (not signed in), install it from the App Store then run `chezmoi apply` — the setup script will detect Xcode and finish automatically.
+**If Xcode was skipped** (not signed in), install it from the App Store and run `run_once_after_02_xcode-setup.sh` by hand. chezmoi runs a `run_once` script only once, so another `chezmoi apply` won't retry it.
 
 ## Keeping in sync
-
-A LaunchAgent runs `chezmoi update` daily at 09:00, keeping all your machines in sync automatically. Logs go to `~/Library/Logs/chezmoi-update.log`.
-
-To sync manually:
 
 ```sh
 chezmoi update
@@ -52,4 +52,3 @@ chezmoi cd                  # jump to the chezmoi source directory
 | `dot_zshrc.tmpl` | `~/.zshrc` |
 | `dot_Brewfile` | `~/.Brewfile` |
 | `dot_ruby-version.tmpl` | `~/.ruby-version` |
-| `Library/LaunchAgents/com.*.chezmoi-update.plist.tmpl` | `~/Library/LaunchAgents/` |
