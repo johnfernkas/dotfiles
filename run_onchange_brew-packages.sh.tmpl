@@ -1,7 +1,9 @@
 #!/bin/bash
 # run_onchange_brew-packages.sh.tmpl
 #
-# Installs/updates all packages from the Brewfile and sets up rbenv/Ruby.
+# Installs any new packages from the Brewfile and sets up rbenv/Ruby.
+# Does NOT upgrade already-installed packages (--no-upgrade); run
+# `brew upgrade` deliberately when you want upgrades.
 # Runs automatically any time the Brewfile changes (chezmoi apply).
 # Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
 
@@ -24,7 +26,7 @@ echo "    NOTE: Xcode (~12 GB) is installed via the Mac App Store (mas)."
 echo "    Make sure you are signed in to the App Store before this runs."
 echo ""
 
-brew bundle --global
+brew bundle --global --no-upgrade
 
 # ── Ruby ──────────────────────────────────────────────────────────────────────
 echo ""
