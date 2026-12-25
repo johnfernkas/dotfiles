@@ -32,7 +32,6 @@ __pycache__/
 xcuserdata/
 DerivedData/
 .build/
-*.xcworkspace/xcuserdata/
 
 # direnv
 .direnv/
